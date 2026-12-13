@@ -12,7 +12,7 @@ A responsive, static portfolio site for GitHub Pages, hosted at [pukarbade.com.n
 
 - Responsive navigation and dark/light theme preference
 - About, skills, professional experience, projects, services, education, and contact sections
-- Technology filters for project cards
+- Project cards with technology labels and links
 - Case study page for the Online Quiz Management System
 - Contact form that prepares a message in the visitor’s email app
 - SEO metadata, Open Graph tags, `robots.txt`, and `sitemap.xml`

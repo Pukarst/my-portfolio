@@ -122,21 +122,6 @@
   window.addEventListener("hashchange", queueNavUpdate);
   syncActiveNav();
 
-  document.querySelectorAll(".filter-button").forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      document.querySelectorAll(".filter-button").forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
-      document.querySelectorAll(".project-card").forEach((card) => {
-        const tech = (card.dataset.tech || "").split(" ");
-        card.hidden = filter !== "all" && !tech.includes(filter);
-      });
-    });
-  });
-
   const year = document.querySelector("#year");
   if (year) year.textContent = String(new Date().getFullYear());
 
