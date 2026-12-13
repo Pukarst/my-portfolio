@@ -536,6 +536,13 @@ h1 {
   padding: 8px 0 0 16px;
   border-left: 1px solid var(--border);
 }
+.experience-divider {
+  width: calc(100% - 77px);
+  max-width: 1000px;
+  margin: 20px 0 20px auto;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
 .experience-meta {
   display: flex;
   align-items: center;
@@ -587,8 +594,6 @@ h1 {
   margin: 8px 0;
 }
 .stack-line {
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 18px;
   margin: 22px 0 0;
   font: 10px var(--mono);
   color: var(--muted);
