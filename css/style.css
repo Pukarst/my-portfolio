@@ -1,34 +1,36 @@
 :root {
   color-scheme: dark;
-  --bg: #0b1120;
-  --surface: #111a2b;
-  --surface-2: #151e30;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --faint: #64748b;
-  --accent: #2dd4bf;
-  --accent-2: #a78bfa;
-  --border: rgba(148, 163, 184, 0.16);
-  --skeleton-shine: rgba(148, 163, 184, 0.16);
-  --shadow: 0 30px 80px rgba(0, 0, 0, 0.27);
+  --bg: #0b1624;
+  --surface: #132236;
+  --surface-2: #1a2d44;
+  --text: #f2f6fb;
+  --muted: #b4c1d0;
+  --faint: #8fa2b7;
+  --accent: #38bdf8;
+  --accent-2: #ff6247;
+  --accent-contrast: #0b1624;
+  --border: rgba(164, 188, 209, 0.2);
+  --skeleton-shine: rgba(56, 189, 248, 0.18);
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.32);
   --mono: "DM Mono", monospace;
   --sans: "Manrope", sans-serif;
-  --nav: rgba(11, 17, 32, 0.8);
+  --nav: rgba(11, 22, 36, 0.88);
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f8fafc;
-  --surface: #fff;
-  --surface-2: #f1f5f9;
-  --text: #0f172a;
-  --muted: #526176;
-  --faint: #718096;
-  --accent: #0d9488;
-  --accent-2: #7c3aed;
-  --border: rgba(15, 23, 42, 0.12);
-  --skeleton-shine: rgba(13, 148, 136, 0.16);
-  --shadow: 0 25px 70px rgba(15, 23, 42, 0.1);
-  --nav: rgba(248, 250, 252, 0.86);
+  --bg: #f7fafc;
+  --surface: #ffffff;
+  --surface-2: #edf4fa;
+  --text: #142334;
+  --muted: #485b6e;
+  --faint: #66798c;
+  --accent: #1676b8;
+  --accent-2: #c62828;
+  --accent-contrast: #ffffff;
+  --border: rgba(20, 35, 52, 0.14);
+  --skeleton-shine: rgba(22, 118, 184, 0.14);
+  --shadow: 0 25px 70px rgba(20, 35, 52, 0.11);
+  --nav: rgba(247, 250, 252, 0.92);
 }
 * {
   box-sizing: border-box;
@@ -56,12 +58,12 @@ body:before {
   background:
     radial-gradient(
       ellipse at 78% 10%,
-      rgba(45, 212, 191, 0.09),
+      color-mix(in srgb, var(--accent) 12%, transparent),
       transparent 36%
     ),
     radial-gradient(
       ellipse at 15% 42%,
-      rgba(167, 139, 250, 0.055),
+      color-mix(in srgb, var(--accent-2) 8%, transparent),
       transparent 34%
     );
 }
@@ -91,7 +93,7 @@ textarea {
   top: -50px;
   left: 16px;
   background: var(--accent);
-  color: #07111b;
+  color: var(--accent-contrast);
   padding: 8px 14px;
   z-index: 50;
 }
@@ -219,7 +221,7 @@ textarea {
 }
 .button-primary {
   background: var(--accent);
-  color: #07111b;
+  color: var(--accent-contrast);
 }
 .button-primary:hover {
   filter: brightness(1.08);
@@ -294,7 +296,7 @@ h1 {
   background: linear-gradient(
     100deg,
     var(--accent),
-    #89e5dc 55%,
+    color-mix(in srgb, var(--accent) 68%, white) 55%,
     var(--accent-2)
   );
   -webkit-background-clip: text;
@@ -348,11 +350,11 @@ h1 {
   border-radius: 48% 48% 46% 46%;
   overflow: hidden;
   padding: 8px;
-  border: 1px solid rgba(45, 212, 191, 0.48);
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
   background: linear-gradient(
     145deg,
-    rgba(45, 212, 191, 0.18),
-    rgba(167, 139, 250, 0.13)
+    color-mix(in srgb, var(--accent) 20%, transparent),
+    color-mix(in srgb, var(--accent-2) 15%, transparent)
   );
   box-shadow: var(--shadow);
   transform: rotate(2deg);
@@ -499,7 +501,7 @@ h1 {
   min-height: 190px;
 }
 .skill-primary {
-  border-color: rgba(45, 212, 191, 0.34);
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
 }
 .skill-learning {
   border-style: dashed;
@@ -621,7 +623,7 @@ h1 {
 }
 .project-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(45, 212, 191, 0.45);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
 }
 .project-content {
   padding: 22px 23px 20px;
@@ -718,7 +720,7 @@ h1 {
   color: var(--muted);
 }
 .service-learning {
-  background: rgba(167, 139, 250, 0.035);
+  background: color-mix(in srgb, var(--accent-2) 5%, transparent);
 }
 .learning-tag {
   color: var(--accent-2);
@@ -775,11 +777,21 @@ h1 {
   margin-top: 13px;
 }
 .contact-section {
-  background: linear-gradient(120deg, #101c2c, #131a2b 62%, #1c1a32);
+  background: linear-gradient(
+    120deg,
+    var(--surface),
+    var(--bg) 62%,
+    color-mix(in srgb, var(--accent-2) 10%, var(--bg))
+  );
   border-block: 1px solid var(--border);
 }
 :root[data-theme="light"] .contact-section {
-  background: linear-gradient(120deg, #e9f7f5, #f5f7fb 62%, #f0edfa);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--accent) 8%, var(--bg)),
+    var(--bg) 62%,
+    color-mix(in srgb, var(--accent-2) 6%, var(--bg))
+  );
 }
 .contact-wrap {
   padding-block: 90px;
@@ -805,7 +817,7 @@ h1 {
   text-decoration: none;
   display: inline-flex;
   gap: 13px;
-  border-bottom: 1px solid rgba(45, 212, 191, 0.35);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
   padding-bottom: 8px;
 }
 .contact-email span {
