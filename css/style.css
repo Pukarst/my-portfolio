@@ -694,6 +694,12 @@ h1 {
   font-size: 8px;
   padding: 4px 7px;
 }
+.project-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 120px;
+}
 .project-links a,
 .text-link {
   color: var(--accent);
