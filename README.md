@@ -6,7 +6,7 @@ A responsive, static portfolio site for GitHub Pages, hosted at [pukarbade.com.n
 
 - HTML, CSS, and vanilla JavaScript
 - Google Fonts: Manrope and DM Mono
-- No build step or backend required
+- No build step or self-hosted backend required; form delivery uses FormSubmit
 
 ## Features
 
@@ -14,7 +14,7 @@ A responsive, static portfolio site for GitHub Pages, hosted at [pukarbade.com.n
 - About, skills, professional experience, projects, services, education, and contact sections
 - Project cards with technology labels and links
 - Case study page for the Online Quiz Management System
-- Contact form that prepares a message in the visitor’s email app
+- Contact form submitted through FormSubmit, with a direct-email fallback
 - SEO metadata, Open Graph tags, `robots.txt`, and `sitemap.xml`
 
 ## Run locally

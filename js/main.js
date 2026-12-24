@@ -1,20 +1,4 @@
 (() => {
-  const body = document.body;
-  const hidePageLoader = () => {
-    body.classList.remove("is-loading");
-    body.classList.add("is-ready");
-    body.setAttribute("aria-busy", "false");
-  };
-  const loaderTimeout = window.setTimeout(hidePageLoader, 1600);
-  window.addEventListener(
-    "load",
-    () => {
-      window.clearTimeout(loaderTimeout);
-      hidePageLoader();
-    },
-    { once: true },
-  );
-
   const root = document.documentElement;
   const themeButton = document.querySelector(".theme-toggle");
   const setTheme = (theme) => {
@@ -149,17 +133,41 @@
 
   document
     .querySelector("#contact-form")
-    ?.addEventListener("submit", (event) => {
+    ?.addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
-      const data = new FormData(form);
-      const subject = `Portfolio inquiry from ${data.get("name")}`;
-      const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`;
-      const url = `mailto:bade5pukar@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const submitButton = form.querySelector('button[type="submit"]');
       const note = document.querySelector("#form-note");
-      if (note)
+      if (!(form instanceof HTMLFormElement) || !submitButton || !note) return;
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+      note.textContent = "Sending your message securely...";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+        });
+        const result = await response.json();
+        const submitted = result?.success === "true" || result?.success === true;
+        if (!response.ok || !submitted) {
+          throw new Error(
+            result?.message || "The contact service could not send your message.",
+          );
+        }
+        form.reset();
+        note.textContent = "Thanks—your message has been sent.";
+      } catch (error) {
+        console.error("Contact form submission failed.", error);
         note.textContent =
-          "Your email app should open with the message ready. If it does not, email bade5pukar@gmail.com directly.";
-      window.location.href = url;
+          "Your message could not be sent. Please email bade5pukar@gmail.com directly.";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Send message";
+      }
     });
 })();
