@@ -6,14 +6,7 @@
     try {
       localStorage.setItem("portfolio-theme", theme);
     } catch (_) {}
-    const next = theme === "dark" ? "light" : "dark";
-    themeButton?.setAttribute("aria-label", `Switch to ${next} mode`);
-    themeButton?.setAttribute("title", `Switch to ${next} mode`);
-    if (themeButton)
-      themeButton.innerHTML =
-        theme === "dark"
-          ? '<span aria-hidden="true">&#9728;</span>'
-          : '<span aria-hidden="true">&#9790;</span>';
+    themeButton?.setAttribute("aria-checked", String(theme === "dark"));
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", theme === "dark" ? "#0b1120" : "#f8fafc");
