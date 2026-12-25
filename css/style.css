@@ -933,6 +933,9 @@ h1 {
   .hero-visual {
     transform: scale(0.9);
   }
+  .hero-visual .orbit {
+    max-width: 100%;
+  }
   .contact-wrap {
     gap: 45px;
   }
@@ -1205,9 +1208,13 @@ h1 {
     font-size: 12px;
   }
   .contact-wrap {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 35px;
     padding-block: 65px;
+  }
+  .contact-copy,
+  .contact-form {
+    min-width: 0;
   }
   .contact-copy h2 {
     font-size: 48px;
@@ -1295,11 +1302,18 @@ h1 {
   .services-grid {
     grid-template-columns: 1fr;
   }
+  .highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .highlights > div {
+    min-width: 0;
+  }
   .project-bottom .chip-row {
     max-width: 100%;
   }
   .contact-social {
     gap: 11px;
+    flex-wrap: wrap;
   }
   .contact-social span {
     font-size: 11px;
