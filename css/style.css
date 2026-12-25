@@ -1066,6 +1066,24 @@ h1 {
     border-bottom: 1px solid var(--border);
     font-size: 12px;
   }
+  .hero .eyebrow {
+    display: grid;
+    grid-template-columns: 7px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 4px;
+    align-items: center;
+  }
+  .hero .status-dot {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hero .eyebrow-role,
+  .hero .eyebrow-location {
+    grid-column: 2;
+  }
+  .hero .eyebrow-divider {
+    display: none;
+  }
   .menu-toggle {
     margin-left: 0;
   }
