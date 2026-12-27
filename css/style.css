@@ -779,6 +779,11 @@ h1 {
   color: var(--muted);
   font-size: 14px;
 }
+.education-note {
+  margin: 18px 0 0;
+  color: var(--faint);
+  font-size: 13px;
+}
 .subsection-title {
   font-size: 18px;
   margin: 8px 0 18px;
