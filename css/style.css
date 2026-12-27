@@ -207,20 +207,31 @@ textarea {
   place-items: center;
   width: 24px;
   height: 24px;
+  flex: 0 0 24px;
   border-radius: 50%;
   background: var(--accent);
-  font-size: 16px;
-  line-height: 1;
   transition: transform 0.25s ease;
 }
-.theme-toggle-thumb::before {
-  content: "☼";
+.theme-toggle-thumb svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--accent-contrast);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-icon-moon {
+  display: none;
 }
 :root[data-theme="dark"] .theme-toggle-thumb {
   transform: translateX(22px);
 }
-:root[data-theme="dark"] .theme-toggle-thumb::before {
-  content: "☾";
+:root[data-theme="dark"] .theme-icon-sun {
+  display: none;
+}
+:root[data-theme="dark"] .theme-icon-moon {
+  display: block;
 }
 .theme-toggle:focus-visible {
   outline: 2px solid var(--accent);
@@ -1332,6 +1343,7 @@ h1 {
   .theme-toggle-thumb {
     width: 22px;
     height: 22px;
+    flex-basis: 22px;
   }
   :root[data-theme="dark"] .theme-toggle-thumb {
     transform: translateX(16px);
