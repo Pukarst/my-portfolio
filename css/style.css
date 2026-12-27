@@ -1074,13 +1074,14 @@ h1 {
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     margin-left: auto;
   }
   .menu-toggle span {
-    height: 1px;
+    height: 1.5px;
     width: 16px;
     background: var(--text);
+    border-radius: 2px;
   }
   .nav-panel {
     display: none;
